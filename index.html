@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZEISS Precision | OK镜选片助手</title>
     <style>
-        /* --- ZEISS 品牌色彩定义 (保持不变) --- */
+        /* --- ZEISS 品牌色彩定义 --- */
         :root {
             --zeiss-white: #ffffff;
             --zeiss-black: #000000;
@@ -24,28 +24,26 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            position: relative; /* 为Logo定位做准备 */
+            position: relative; 
         }
 
-        /* --- 【修改点】官方图片 Logo --- */
+        /* --- 官方图片 Logo --- */
         .zeiss-logo-img {
             position: absolute;
-            top: 40px;    /* 距离顶部距离 */
-            right: 40px;  /* 距离右侧距离 */
-            width: 100px; /* 设置宽度，高度会自动按比例缩放 */
+            top: 40px;    
+            right: 40px;  
+            width: 100px; 
             height: auto;
-            /* 确保图片清晰显示 */
             image-rendering: -webkit-optimize-contrast; 
         }
 
-        /* --- 主卡片风格 (保持不变) --- */
+        /* --- 主卡片风格 --- */
         .card {
             background: var(--zeiss-white);
             border: 1px solid #e0e0e0; 
             padding: 50px;
             width: 400px;
             border-radius: 4px;
-            /* 增加一个极其微弱的阴影提升层次感，但又不失扁平 */
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
         }
 
@@ -61,7 +59,7 @@
             padding-bottom: 10px;
         }
 
-        /* --- 输入区域风格 (保持不变) --- */
+        /* --- 输入区域风格 --- */
         .input-group { margin-bottom: 25px; }
         
         label {
@@ -82,7 +80,7 @@
             background-color: #fafafa;
             transition: all 0.3s;
             color: var(--zeiss-black);
-            box-sizing: border-box; /* 确保内边距不会撑大输入框 */
+            box-sizing: border-box; 
         }
 
         input:focus {
@@ -92,28 +90,42 @@
             box-shadow: 0 0 0 3px rgba(0, 177, 235, 0.1);
         }
 
-        /* --- 按钮风格 (保持不变) --- */
+        /* --- 按钮风格 (通用) --- */
         button {
             width: 100%;
             padding: 18px;
-            background-color: var(--zeiss-blue);
-            color: white;
             border: none;
             border-radius: 0;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             transition: background-color 0.3s;
-            margin-top: 20px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            margin-top: 20px; /* 按钮之间的间距 */
         }
 
-        button:hover {
+        /* 主按钮：计算 (蔡司蓝) */
+        .btn-primary {
+            background-color: var(--zeiss-blue);
+            color: white;
+        }
+        .btn-primary:hover {
             background-color: var(--zeiss-light-blue);
         }
 
-        /* --- 结果展示区风格 (保持不变) --- */
+        /* 【新功能】重置按钮：灰色风格 */
+        .btn-reset {
+            background-color: #f2f2f2; /* 浅灰背景 */
+            color: #666;               /* 深灰文字 */
+            margin-top: 15px;          /* 和上面按钮稍微拉开点距离 */
+        }
+        .btn-reset:hover {
+            background-color: #e0e0e0; /* 悬停变深一点点 */
+            color: #333;
+        }
+
+        /* --- 结果展示区风格 --- */
         .result-box {
             margin-top: 40px;
             padding-top: 20px;
@@ -139,7 +151,7 @@
             font-weight: bold;
             color: var(--zeiss-blue); 
             font-size: 24px;
-            font-family: "Roboto Mono", monospace; /* 用等宽字体显示数字显得更精密 */
+            font-family: "Roboto Mono", monospace; 
         }
         
         .highlight-lza {
@@ -165,7 +177,9 @@
         <input type="number" id="flatK" placeholder="例如: 42.0" step="0.25">
     </div>
 
-    <button onclick="calculate()">计算参数 / Calculate</button>
+    <button onclick="calculate()" class="btn-primary">计算参数 / Calculate</button>
+    
+    <button onclick="resetForm()" class="btn-reset">重置 / Reset</button>
 
     <div id="result" class="result-box">
         <div class="result-item">
@@ -184,7 +198,7 @@
 </div>
 
 <script>
-    // --- JavaScript逻辑保持完全一致，不需要修改 ---
+    // --- 核心数据 ---
     const rzdData = {
         "40.50": { "1.0":500, "1.5":500, "2.0":500, "2.5":525, "3.0":525, "3.5":525, "4.0":525, "4.5":525, "5.0":525, "5.5":525 },
         "40.75": { "1.0":500, "1.5":500, "2.0":525, "2.5":525, "3.0":525, "3.5":525, "4.0":525, "4.5":525, "5.0":525, "5.5":525 },
@@ -268,6 +282,13 @@
         document.getElementById('res-rzd').innerText = foundRZD;
         document.getElementById('res-lza').innerText = lza;
         document.getElementById('result').style.display = 'block';
+    }
+
+    // --- 【新功能】重置逻辑 ---
+    function resetForm() {
+        document.getElementById('target').value = '';
+        document.getElementById('flatK').value = '';
+        document.getElementById('result').style.display = 'none';
     }
 </script>
 
